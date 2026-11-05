@@ -1,4 +1,5 @@
 <script setup>
+import { reactive, onMounted } from 'vue'
 import { profile, updates, publications } from './data.js'
 
 // Lets data.js use plain paths like '/images/foo.jpg' regardless of the
@@ -6,6 +7,25 @@ import { profile, updates, publications } from './data.js'
 function asset(path) {
   return import.meta.env.BASE_URL + path.replace(/^\/+/, '')
 }
+
+// Zenodo record id -> { downloads }, filled in client-side after mount.
+const zenodoStats = reactive({})
+
+onMounted(() => {
+  for (const pub of publications) {
+    if (!pub.zenodoId) continue
+    fetch(`https://zenodo.org/api/records/${pub.zenodoId}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.stats) {
+          zenodoStats[pub.zenodoId] = {
+            downloads: data.stats.unique_downloads,
+          }
+        }
+      })
+      .catch(() => {})
+  }
+})
 
 function boldSelf(authors) {
   return authors.replace(profile.name, `<b>${profile.name}</b>`)
@@ -58,6 +78,12 @@ function formatDate(yearMonth) {
               <a v-for="link in pub.links" :key="link.label" :href="link.url" target="_blank" rel="noopener">
                 [{{ link.label }}]
               </a>
+            </div>
+            <div v-if="pub.zenodoId && zenodoStats[pub.zenodoId]" class="zenodo-stats">
+              <span class="stat-pill">
+                <svg viewBox="0 0 16 16" width="12" height="12"><path d="M8 1a1 1 0 0 1 1 1v6.6l2-2a1 1 0 1 1 1.4 1.4l-3.7 3.7a1 1 0 0 1-1.4 0L3.6 8a1 1 0 1 1 1.4-1.4l2 2V2a1 1 0 0 1 1-1zM2 13a1 1 0 0 1 1-1h10a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1z" fill="currentColor"/></svg>
+                {{ zenodoStats[pub.zenodoId].downloads }} downloads
+              </span>
             </div>
           </div>
         </div>

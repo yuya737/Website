@@ -37,6 +37,7 @@ export const publications = [
         authors: 'Yuya Kawakami and Tom Corringham',
         venue: 'Zenodo (Dataset)',
         year: '2026',
+        zenodoId: '23198153',
         teaser: 'images/nfip-teaser.png',
         links: [
             { label: 'Zenodo', url: 'https://zenodo.org/records/23198153' },
