@@ -34,6 +34,17 @@ export const updates = [
 export const publications = [
     {
         title:
+            'How, Not What: Attributing Downstream Predictions to Named Concepts in Geospatial Foundation Model Embeddings',
+        authors: 'Yuya Kawakami, Kwan-Liu Ma',
+        venue: 'arXiv preprint',
+        year: '2026',
+        teaser: 'images/gca-teaser.png',
+        links: [
+            { label: 'arXiv', url: 'https://arxiv.org/abs/2612.03331' },
+        ],
+    },
+    {
+        title:
             'A Spatially and Temporally Refined Dataset of CONUS Pluvial National Flood Insurance Program Claims',
         authors: 'Yuya Kawakami and Tom Corringham',
         venue: 'Zenodo (Dataset)',
